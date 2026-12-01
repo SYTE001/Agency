@@ -54,7 +54,7 @@ const NAV_GROUPS: { label: string | null; items: NavItem[] }[] = [
   },
   {
     label: "Sistem",
-    items: [{ href: "/settings", label: "Settings", icon: Settings, resource: "setting" }],
+    items: [{ href: "/settings", label: "Settings", icon: Settings, resource: null }],
   },
 ];
 
@@ -109,7 +109,10 @@ export function AppSidebar({
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={item.href === "/settings" && !can(role, "setting", "read") ? "/settings/help" : item.href}
+                  data-tour-nav={item.href.slice(1)}
+                  aria-label={item.label}
+                  aria-current={active ? "page" : undefined}
                   onClick={onNavigate}
                   title={collapsed ? item.label : undefined}
                   className={cn(

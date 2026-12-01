@@ -66,7 +66,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
 
   return (
     <div className="space-y-4 p-6">
-      <PageHeader title="Products" description={`${result.total} produk di katalog agensi`}>
+      <PageHeader tourId="products" title="Products" description={`${result.total} produk di katalog agensi`}>
         {canWrite ? (
           <Link
             href="/products/new"

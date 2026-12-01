@@ -57,7 +57,7 @@ export default async function CreatorsPage(props: PageProps<"/creators">) {
 
   return (
     <div className="space-y-4 p-6">
-      <PageHeader title="Creators" description={`${result.total} kreator dikelola agensi`}>
+      <PageHeader tourId="creators" title="Creators" description={`${result.total} kreator dikelola agensi`}>
         {canWrite ? (
           <Link
             href="/creators/new"

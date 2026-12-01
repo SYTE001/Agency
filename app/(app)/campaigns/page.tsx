@@ -80,7 +80,7 @@ export default async function CampaignsPage(props: PageProps<"/campaigns">) {
 
   return (
     <div className="space-y-4 p-6">
-      <PageHeader title="Campaigns" description={`${result.total} campaign dikelola agensi`}>
+      <PageHeader tourId="campaigns" title="Campaigns" description={`${result.total} campaign dikelola agensi`}>
         {canWrite ? (
           <Link
             href="/campaigns/new"

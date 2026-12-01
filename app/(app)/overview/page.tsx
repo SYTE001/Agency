@@ -66,7 +66,7 @@ export default async function OverviewPage() {
   return (
     <div className="min-h-full bg-background">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <header className="mb-10 flex items-end justify-between gap-4">
+        <header data-tour-page="overview" className="mb-10 flex items-end justify-between gap-4">
           <div>
             <p className="mb-2 text-sm font-medium text-muted-foreground">{dateLine}</p>
             <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{greetingFor(tenantHourInTz(timezone, now))}, {user.name}</h1>

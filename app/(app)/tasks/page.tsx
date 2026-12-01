@@ -96,7 +96,7 @@ export default async function TasksPage(props: PageProps<"/tasks">) {
 
   return (
     <div className="space-y-4 p-6">
-      <PageHeader title="Tasks" description={`${result.total} task operasional agensi`}>
+      <PageHeader tourId="tasks" title="Tasks" description={`${result.total} task operasional agensi`}>
         {canWrite ? (
           <Link
             href="/tasks/new"

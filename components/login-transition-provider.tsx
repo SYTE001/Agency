@@ -172,12 +172,21 @@ export function LoginTransitionProvider({
         router.push(targetUrl);
       }, 180);
 
-      // Safety timeout: forcefully recover if navigation is interrupted or hangs
+      // Safety timeout: recover if the client navigation never lands. The
+      // reveal effect clears this timer as soon as /login is reached, so the
+      // window only has to be longer than a slow (but working) transition.
       safetyTimerRef.current = setTimeout(() => {
         if (isTransitioningRef.current) {
           resetAll();
+          // A dropped push (aborted RSC request, hydration race) would leave
+          // the visitor on the landing page with the CTA already consumed.
+          // Keep the transition flag so the reload still skips the splash.
+          try {
+            sessionStorage.setItem("agy_from_transition", "1");
+          } catch {}
+          window.location.assign(targetUrl);
         }
-      }, 3000);
+      }, 8000);
     },
     [pathname, resetAll, router]
   );

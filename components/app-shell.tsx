@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useEffect, useSyncExternalStore, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { PanelLeftClose, PanelLeftOpen, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ import { AppTopbar } from "@/components/app-topbar";
 import { Button } from "@/components/ui/button";
 import { BrandLogo, BrandMark } from "@/components/brand-logo";
 import type { SessionUser } from "@/lib/auth";
+import { ProductTourProvider } from "@/components/tour/product-tour-provider";
 
 const STORAGE_KEY = "taos-sidebar-collapsed";
 
@@ -75,7 +76,13 @@ export function AppShell({
     window.dispatchEvent(new Event(STORAGE_KEY));
   };
 
+  const prepareTourNavigation = useCallback((show: boolean) => {
+    setMobileOpen(show && window.matchMedia("(max-width: 767px)").matches);
+  }, []);
+  const closeTourNavigation = useCallback(() => setMobileOpen(false), []);
+
   return (
+    <ProductTourProvider key={`${user.agencyId}:${user.id}:${user.role}`} user={user} prepareNavigation={prepareTourNavigation} closeNavigation={closeTourNavigation}>
     <div className="flex h-screen overflow-hidden">
       {/* Desktop sidebar */}
       <aside
@@ -212,8 +219,9 @@ export function AppShell({
             </>
           }
         />
-        <main className="flex-1 overflow-y-auto">{children}</main>
+        <main tabIndex={-1} className="flex-1 overflow-y-auto outline-none">{children}</main>
       </div>
     </div>
+    </ProductTourProvider>
   );
 }

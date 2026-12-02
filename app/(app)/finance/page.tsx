@@ -20,6 +20,7 @@ export default async function FinancePage() {
   return (
     <div className="space-y-5 p-6">
       <PageHeader
+        tourId="finance"
         title="Finance"
         description={`Ringkasan pendapatan agensi, ${s.days} hari terakhir`}
       >

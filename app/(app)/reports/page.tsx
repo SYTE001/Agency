@@ -49,6 +49,7 @@ export default async function ClientReportPage(props: PageProps<"/reports">) {
   return (
     <div className="space-y-4 p-6">
       <PageHeader
+        tourId="reports"
         title="Reports"
         description="Laporan performa campaign untuk client (brand), dibuat dari data yang sudah tercatat"
       >

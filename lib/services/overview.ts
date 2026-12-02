@@ -35,7 +35,7 @@ export async function getOverview(agencyId: string) {
     take: 5,
   });
   const recentActivityPromise = prisma.activity.findMany({
-    where: { agencyId },
+    where: { agencyId, entityType: { not: "ProductTour" } },
     orderBy: { createdAt: "desc" },
     take: 10,
     include: { actor: { select: { name: true } } },

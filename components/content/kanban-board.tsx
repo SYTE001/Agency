@@ -302,7 +302,7 @@ export function KanbanBoard({
   return (
     <div className="flex flex-col space-y-4">
       {/* Topbar: Title & Quick Links */}
-      <header className="flex flex-wrap items-start justify-between gap-4">
+      <header data-tour-page="content" className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-foreground">Content</h1>
           <p className="mt-0.5 text-xs text-muted-foreground">

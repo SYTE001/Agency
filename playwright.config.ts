@@ -41,8 +41,8 @@ export default defineConfig({
   webServer: {
     command:
       e2eDbProvider === "sqlite"
-        ? "npx prisma migrate deploy --schema prisma/schema.sqlite.prisma && npx tsx prisma/seed.ts && npm run dev"
-        : "npx tsx prisma/seed.ts && npm run dev",
+        ? "npx prisma migrate deploy --schema prisma/schema.sqlite.prisma && npx tsx prisma/seed.ts && npx tsx scripts/seed-e2e-onboarding.mts && npm run dev"
+        : "npx tsx prisma/seed.ts && npx tsx scripts/seed-e2e-onboarding.mts && npm run dev",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     // Allow cold migration, seeding and development compilation.

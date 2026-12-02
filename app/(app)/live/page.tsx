@@ -55,7 +55,7 @@ export default async function LivePage(props: PageProps<"/live">) {
 
   return (
     <div className="space-y-5 p-6">
-      <PageHeader title="LIVE" description="Jadwal operasional dan performa sesi LIVE commerce">
+      <PageHeader tourId="live" title="LIVE" description="Jadwal operasional dan performa sesi LIVE commerce">
         <div className="flex items-center gap-2">
           <Link
             href="/live/schedule"

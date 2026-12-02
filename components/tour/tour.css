@@ -1,0 +1,41 @@
+/* The native dialog top layer sits above the shell drawer and command palette.
+   No z-index escalation or changes to the highlighted element are necessary. */
+.product-tour-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+}
+
+.product-tour-dialog::backdrop { background: transparent; }
+.product-tour-scrim { position: absolute; inset: 0; pointer-events: none; }
+.product-tour-outline {
+  position: fixed;
+  pointer-events: none;
+  border: 1px solid var(--ring);
+  border-radius: 8px;
+}
+.product-tour-card {
+  position: fixed;
+  width: min(344px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.product-tour-card[data-target-visible="false"] .product-tour-content { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-tour-content { animation: product-tour-enter 140ms ease-out; }
+  @keyframes product-tour-enter {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
